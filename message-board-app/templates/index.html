@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Message Board</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    input[type=text] { width: 70%; padding: 8px; }
+    button { padding: 8px 16px; }
+    li { margin: 8px 0; }
+    small { color: #777; }
+  </style>
+</head>
+<body>
+  <h1>My Message Board</h1>
+  <form action="/submit" method="POST">
+    <input type="text" name="message" placeholder="Write something..." required>
+    <button type="submit">Send</button>
+  </form>
+  <ul>
+    {% for m in messages %}
+      <li>{{ m.message }} <small>({{ m.created_at }})</small></li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
